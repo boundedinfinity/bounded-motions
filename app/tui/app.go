@@ -3,9 +3,9 @@ package tui
 
 import (
 	"fmt"
-	"go-motions/breadcrumb"
 	"go-motions/model"
-	"go-motions/simplelist"
+	"go-motions/tui/breadcrumb"
+	"go-motions/tui/simplelist"
 
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"

@@ -2,7 +2,7 @@ package breadcrumb
 
 import (
 	"fmt"
-	"go-motions/utils"
+	"go-motions/tui/utils"
 	"strings"
 
 	tea "github.com/charmbracelet/bubbletea"

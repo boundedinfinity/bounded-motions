@@ -7,9 +7,11 @@ import (
 	"os/signal"
 	"sync"
 	"syscall"
+	"time"
 
 	"go-motions/hypr"
 	"go-motions/hypr/commands"
+	"go-motions/hypr/model"
 )
 
 func main() {
@@ -34,11 +36,11 @@ func main() {
 			case <-ctx.Done():
 				return
 			case err := <-hserver.ErrOutCh:
-				fmt.Printf("    Err: %+v\n", err)
+				fmt.Printf("    : %+v\n", err)
 			case event := <-hserver.EventOutCh:
-				fmt.Printf("  Event: %+v\n", event)
+				fmt.Println(event)
 			case result := <-hserver.CommandOutCh:
-				fmt.Printf("Command: %+v\n", result)
+				fmt.Println(result)
 			}
 		}
 	}()
@@ -46,12 +48,24 @@ func main() {
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		hserver.Write(&commands.Workspaces{})
-		hserver.Write(&commands.Monitors{})
-		hserver.Write(&commands.Version{})
-		hserver.Write(&commands.ActiveWorkspace{})
-		hserver.Write(&commands.ActiveWindow{})
-		hserver.Write(&commands.Exec{Command: "open /tmp"})
+		// hserver.Write(&commands.Workspaces{})
+		// hserver.Write(&commands.Monitors{})
+		// hserver.Write(&commands.Version{})
+		// hserver.Write(&commands.ActiveWorkspace{})
+		// hserver.Write(&commands.ActiveWindow{})
+		// hserver.Write(&commands.Exec{Command: "open /tmp"})
+		// hserver.Write(&commands.Clients{})
+		hserver.Write(&commands.Notify{
+			Message:  "This is a test",
+			Icon:     commands.NotifyIcons.INFO,
+			Duration: 5 * time.Second,
+			Padding:  10,
+			Color:    commands.NotifyColors.Teal,
+		})
+
+		hserver.Write(commands.MoveFocus{
+			Direction: model.HyprDirections.Up,
+		})
 	}()
 
 	wg.Add(1)

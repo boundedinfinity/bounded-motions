@@ -30,6 +30,7 @@ func (this commandRaw) String() string {
 
 func (this *Hypr) writeCommand(cmd commands.HyprCommand) (commandRaw, error) {
 	result := commandRaw{Command: cmd}
+	fmt.Println(result.Command.String())
 
 	path, err := this.getSocketPath(".socket.sock")
 

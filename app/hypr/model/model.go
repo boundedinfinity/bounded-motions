@@ -137,36 +137,6 @@ func (this hyprWorkSpaceId) String() string {
 func (_ hyprWorkSpaceId) workspaceId() {}
 
 // /////////////////////////////////////////////////////////////////////////////
-// Notify Icon
-// /////////////////////////////////////////////////////////////////////////////
-
-type HyprNotifyIcon int
-
-func (this HyprNotifyIcon) String() string {
-	return strconv.Itoa(int(this))
-}
-
-var NotifyIcons = notifyIcons{
-	NONE:     -1,
-	WARNING:  0,
-	INFO:     1,
-	HINT:     2,
-	ERROR:    3,
-	CONFUSED: 4,
-	OK:       5,
-}
-
-type notifyIcons struct {
-	NONE     HyprNotifyIcon
-	WARNING  HyprNotifyIcon
-	INFO     HyprNotifyIcon
-	HINT     HyprNotifyIcon
-	ERROR    HyprNotifyIcon
-	CONFUSED HyprNotifyIcon
-	OK       HyprNotifyIcon
-}
-
-// /////////////////////////////////////////////////////////////////////////////
 // Direction
 // /////////////////////////////////////////////////////////////////////////////
 

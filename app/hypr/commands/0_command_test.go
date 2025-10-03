@@ -36,6 +36,164 @@ func TestParseMonitors(t *testing.T) {
 }
 
 var (
+	clientsText = `Window 55ad20ab9100 -> Code - OSS:
+    mapped: 1
+    hidden: 0
+    at: 12,38
+    size: 3816,2110
+    workspace: 4 (4)
+    floating: 0
+    pseudo: 0
+    monitor: 1
+    class: code-oss
+    title: Code - OSS
+    initialClass: code-oss
+    initialTitle: Code - OSS
+    pid: 136181
+    xwayland: 0
+    pinned: 0
+    fullscreen: 0
+    fullscreenClient: 0
+    grouped: 0
+    tags: 
+    swallowing: 0
+    focusHistoryID: 5
+    inhibitingIdle: 0
+    xdgTag: 
+    xdgDescription: 
+
+Window 55ad20c43f70 -> ● EOF • Untitled-1 - bounded-motions - Code - OSS:
+    mapped: 1
+    hidden: 0
+    at: 2119,-1060
+    size: 1709,1048
+    workspace: 1 (1)
+    floating: 0
+    pseudo: 0
+    monitor: 0
+    class: code-oss
+    title: ● EOF • Untitled-1 - bounded-motions - Code - OSS
+    initialClass: code-oss
+    initialTitle: Code - OSS
+    pid: 136181
+    xwayland: 0
+    pinned: 0
+    fullscreen: 0
+    fullscreenClient: 0
+    grouped: 0
+    tags: 
+    swallowing: 0
+    focusHistoryID: 3
+    inhibitingIdle: 0
+    xdgTag: 
+    xdgDescription: 
+
+Window 55ad20c623a0 -> regex101: build, test, and debug regex:
+    mapped: 1
+    hidden: 0
+    at: 2119,-2122
+    size: 1709,1048
+    workspace: 1 (1)
+    floating: 0
+    pseudo: 0
+    monitor: 0
+    class: chrome-regex101.com__-Default
+    title: regex101: build, test, and debug regex
+    initialClass: chrome-regex101.com__-Default
+    initialTitle: regex101.com_/
+    pid: 197554
+    xwayland: 0
+    pinned: 0
+    fullscreen: 0
+    fullscreenClient: 0
+    grouped: 0
+    tags: 
+    swallowing: 0
+    focusHistoryID: 4
+    inhibitingIdle: 0
+    xdgTag: 
+    xdgDescription: 
+
+Window 55ad20bbdc70 -> ~/D/g/bounded-motions:
+    mapped: 1
+    hidden: 0
+    at: 12,-2122
+    size: 2093,2110
+    workspace: 1 (1)
+    floating: 0
+    pseudo: 0
+    monitor: 0
+    class: com.mitchellh.ghostty
+    title: ~/D/g/bounded-motions
+    initialClass: com.mitchellh.ghostty
+    initialTitle: 
+    pid: 594487
+    xwayland: 0
+    pinned: 0
+    fullscreen: 0
+    fullscreenClient: 0
+    grouped: 0
+    tags: 
+    swallowing: 0
+    focusHistoryID: 1
+    inhibitingIdle: 0
+    xdgTag: 
+    xdgDescription: 
+
+Window 55ad20ca2100 -> Using hyprctl – Hyprland Wiki - Chromium:
+    mapped: 1
+    hidden: 0
+    at: 2119,38
+    size: 1709,2110
+    workspace: 2 (2)
+    floating: 0
+    pseudo: 0
+    monitor: 1
+    class: chromium
+    title: Using hyprctl – Hyprland Wiki - Chromium
+    initialClass: chromium
+    initialTitle: New Tab - Chromium
+    pid: 197554
+    xwayland: 0
+    pinned: 0
+    fullscreen: 0
+    fullscreenClient: 0
+    grouped: 0
+    tags: chromium-based-browser*
+    swallowing: 0
+    focusHistoryID: 2
+    inhibitingIdle: 0
+    xdgTag: 
+    xdgDescription: 
+
+Window 55ad20a3f920 -> main.go - app - Code - OSS:
+    mapped: 1
+    hidden: 0
+    at: 12,38
+    size: 2093,2110
+    workspace: 2 (2)
+    floating: 0
+    pseudo: 0
+    monitor: 1
+    class: code-oss
+    title: main.go - app - Code - OSS
+    initialClass: code-oss
+    initialTitle: Code - OSS
+    pid: 136181
+    xwayland: 0
+    pinned: 0
+    fullscreen: 0
+    fullscreenClient: 0
+    grouped: 0
+    tags: 
+    swallowing: 0
+    focusHistoryID: 0
+    inhibitingIdle: 0
+    xdgTag: 
+    xdgDescription: 
+
+`
+
 	activeWindowTxt = `Window 55ad20a3f920 -> command.go - app - Code - OSS:
 	mapped: 1
 	hidden: 0

@@ -62,7 +62,7 @@ var (
 	windowLineRe             = regexp.MustCompile(`Window (\w+) ->`)
 	windowMappedRe           = regexp.MustCompile(`mapped: (.*)\n`)
 	windowHiddenRe           = regexp.MustCompile(`hidden: (.*)\n`)
-	windowAtRe               = regexp.MustCompile(`at: (\d+),(\d+)\n`)
+	windowAtRe               = regexp.MustCompile(`at: ([-\d]+),([-\d]+)\n`)
 	windowSizeRe             = regexp.MustCompile(`size: (\d+),(\d+)\n`)
 	windowWorkspaceRe        = regexp.MustCompile(`workspace: (.*)\(.*\n`)
 	windowFloatingRe         = regexp.MustCompile(`floating: (\d+)\n`)
@@ -71,7 +71,7 @@ var (
 	windowClassRe            = regexp.MustCompile(`class: (.+)\n`)
 	windowTitleRe            = regexp.MustCompile(`title: (.+)\n`)
 	windowInitialClassRe     = regexp.MustCompile(`initialClass: (.+)\n`)
-	windowInitialTitleRe     = regexp.MustCompile(`initialTitle: (.+)\n`)
+	windowInitialTitleRe     = regexp.MustCompile(`initialTitle: (.*)\n`)
 	windowPidRe              = regexp.MustCompile(`pid: (\d+)\n`)
 	windowXwaylandRe         = regexp.MustCompile(`xwayland: (\d+)\n`)
 	windowPinnedRe           = regexp.MustCompile(`pinned: (\d+)\n`)
@@ -86,7 +86,8 @@ var (
 	windowXdgDescriptionRe   = regexp.MustCompile(`xdgDescription: (.*)\n`)
 )
 
-func parseActiveWindow(input string, i int) (*ActiveWindowResult, error) {
+func parseActiveWindow(input string) (*ActiveWindowResult, error) {
+	i := 0
 	var result ActiveWindowResult
 	var err error
 
