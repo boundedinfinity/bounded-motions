@@ -22,7 +22,7 @@ func (_ ActiveWindow) hyprCommand() HyprCommandType {
 
 // /////////////////////////////////////////////////////////////////////////////
 
-var _ HyperCommandResult = &ActiveWindowResult{}
+var _ HyprCommandResult = &ActiveWindowResult{}
 
 type ActiveWindowResult struct {
 	Id               string
@@ -56,7 +56,7 @@ func (this ActiveWindowResult) String() string {
 	return fmt.Sprintf("active window [%s]", this.Id)
 }
 
-func (_ ActiveWindowResult) hyperCommandResult() {}
+func (_ ActiveWindowResult) hyprCommandResult() {}
 
 var (
 	windowLineRe             = regexp.MustCompile(`Window (\w+) ->`)

@@ -11,7 +11,6 @@ import (
 
 	"go-motions/hypr"
 	"go-motions/hypr/commands"
-	"go-motions/hypr/model"
 )
 
 func main() {
@@ -64,7 +63,7 @@ func main() {
 		})
 
 		hserver.Write(commands.MoveFocus{
-			Direction: model.HyprDirections.Up,
+			Direction: commands.HyprDirections.Up,
 		})
 	}()
 

@@ -10,6 +10,10 @@ func (this MotionCommand) String() string {
 	return fmt.Sprintf("MotionCommand[%s]", this.Name)
 }
 
+var NoOpCommand = MotionCommand{
+	Name: "noop",
+}
+
 // /////////////////////////////////////////////////////////////////////////////
 
 var MotionCommands = motionCommands{
@@ -32,6 +36,18 @@ var MotionCommands = motionCommands{
 type motionCommands struct {
 	commands []MotionCommand
 	Window   windowMotionCommands
+}
+
+func (this motionCommands) Find(name string) MotionCommand {
+	found := NoOpCommand
+
+	for _, command := range this.commands {
+		if command.Name == name {
+			found = command
+		}
+	}
+
+	return found
 }
 
 type windowMotionCommands struct {

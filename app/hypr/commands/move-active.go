@@ -2,7 +2,6 @@ package commands
 
 import (
 	"fmt"
-	"go-motions/hypr/model"
 )
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -10,7 +9,7 @@ import (
 var _ HyprCommand = &MoveActive{}
 
 type MoveActive struct {
-	Params model.ResizeParam
+	Params ResizeParam
 }
 
 func (this MoveActive) String() string {

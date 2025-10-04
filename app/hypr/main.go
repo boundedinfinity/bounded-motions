@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"go-motions/hypr/commands"
 	"go-motions/hypr/events"
+	"go-motions/model"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -15,15 +16,16 @@ import (
 
 func New() *Hypr {
 	h := &Hypr{
-		readDeadLine: 200 * time.Millisecond,
-		errInCh:      make(chan error),
-		ErrOutCh:     make(chan error),
-		eventInCh:    make(chan string),
-		EventOutCh:   make(chan events.HyprEvent),
-		commandInCh:  make(chan commands.HyprCommand),
-		commandRawCh: make(chan commandRaw),
-		CommandOutCh: make(chan commands.HyperCommandResult),
-		wg:           &sync.WaitGroup{},
+		readDeadLine:   200 * time.Millisecond,
+		errInCh:        make(chan error),
+		ErrOutCh:       make(chan error),
+		eventInCh:      make(chan string),
+		EventOutCh:     make(chan events.HyprEvent),
+		commandInCh:    make(chan commands.HyprCommand),
+		commandRawCh:   make(chan commandRaw),
+		CommandOutCh:   make(chan commands.HyprCommandResult),
+		motion2command: map[model.MotionCommand]commands.HyprCommandType{},
+		wg:             &sync.WaitGroup{},
 	}
 
 	h.cleanup = func() error {
@@ -64,16 +66,17 @@ func New() *Hypr {
 }
 
 type Hypr struct {
-	readDeadLine time.Duration
-	errInCh      chan error
-	ErrOutCh     chan error
-	eventInCh    chan string
-	EventOutCh   chan events.HyprEvent
-	commandInCh  chan commands.HyprCommand
-	commandRawCh chan commandRaw
-	CommandOutCh chan commands.HyperCommandResult
-	wg           *sync.WaitGroup
-	cleanup      func() error
+	motion2command map[model.MotionCommand]commands.HyprCommandType
+	readDeadLine   time.Duration
+	errInCh        chan error
+	ErrOutCh       chan error
+	eventInCh      chan string
+	EventOutCh     chan events.HyprEvent
+	commandInCh    chan commands.HyprCommand
+	commandRawCh   chan commandRaw
+	CommandOutCh   chan commands.HyprCommandResult
+	wg             *sync.WaitGroup
+	cleanup        func() error
 }
 
 func (this *Hypr) Start(ctx context.Context) error {
@@ -102,7 +105,7 @@ Loop:
 				go func() { this.CommandOutCh <- result }()
 			}
 		case cmd := <-this.commandInCh:
-			if raw, err := this.writeCommand(cmd); err != nil {
+			if raw, err := this.WriteCommand(cmd); err != nil {
 				go func() { this.errInCh <- err }()
 			} else {
 				//TODO: not sure why this is needed

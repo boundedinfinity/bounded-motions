@@ -1,6 +1,8 @@
 package commands
 
 import (
+	"fmt"
+	"go-motions/hypr/model"
 	"regexp"
 	"strings"
 )
@@ -22,7 +24,7 @@ func (_ Workspaces) hyprCommand() HyprCommandType {
 
 // /////////////////////////////////////////////////////////////////////////////
 
-var _ HyperCommandResult = &WorkspacesResult{}
+var _ HyprCommandResult = &WorkspacesResult{}
 
 type WorkspacesResult []*WorkspaceResult
 
@@ -36,7 +38,7 @@ func (this WorkspacesResult) String() string {
 	return "workspaces: [" + strings.Join(result, ", ") + "]"
 }
 
-func (_ WorkspacesResult) hyperCommandResult() {}
+func (_ WorkspacesResult) hyprCommandResult() {}
 
 type WorkspaceResult struct {
 	Id              string
@@ -87,4 +89,183 @@ func parseWorkspaces(input string) (WorkspacesResult, error) {
 	}
 
 	return results, err
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+var _ HyprCommand = &Workspace{}
+
+type Workspace struct {
+	Workspace model.HyprWorkspaceId
+}
+
+func (this Workspace) String() string {
+	return fmt.Sprintf("dispatch workspace %s", this.Workspace)
+}
+
+func (_ Workspace) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.Workspace
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+var _ HyprCommand = &MoveWorkspaceToMonitor{}
+
+type MoveWorkspaceToMonitor struct {
+	Workspace model.HyprWorkspaceId
+	Monitor   model.MonitorId
+}
+
+func (this MoveWorkspaceToMonitor) String() string {
+	text := fmt.Sprintf("dispatch moveworkspacetomonitor %s %s", this.Workspace, this.Monitor)
+	return text
+}
+
+func (_ MoveWorkspaceToMonitor) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.MoveWorkspaceToMonitor
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+var _ HyprCommand = &SwapActiveWorkspaces{}
+
+type SwapActiveWorkspaces struct {
+	Monitor1 model.MonitorId
+	Monitor2 model.MonitorId
+}
+
+func (this SwapActiveWorkspaces) String() string {
+	text := fmt.Sprintf("dispatch swapactiveworkspaces %s %s", this.Monitor1, this.Monitor2)
+	return text
+}
+
+func (_ SwapActiveWorkspaces) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.SwapActiveWorkspaces
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+var _ HyprCommand = &ToggleSpecialWorkspace{}
+
+type ToggleSpecialWorkspace struct {
+	Workspace model.HyprWorkspaceId
+}
+
+func (this ToggleSpecialWorkspace) String() string {
+	text := fmt.Sprintf("dispatch togglespecialworkspace %s", model.Workspaces.AppendIf(this.Workspace))
+
+	return text
+}
+
+func (_ ToggleSpecialWorkspace) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.ToggleSpecialWorkspace
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+var _ HyprCommand = &FocusWorkspaceOnCurrentMonitor{}
+
+type FocusWorkspaceOnCurrentMonitor struct {
+	Workspace model.HyprWorkspaceId
+}
+
+func (this FocusWorkspaceOnCurrentMonitor) String() string {
+	text := fmt.Sprintf("dispatch focusworkspaceoncurrentmonitor %s", this.Workspace)
+	return text
+}
+
+func (_ FocusWorkspaceOnCurrentMonitor) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.FocusWorkspaceOnCurrentMonitor
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+var _ HyprCommand = &MoveCurrentWorkspaceToMonitor{}
+
+type MoveCurrentWorkspaceToMonitor struct {
+	Monitor model.MonitorId
+}
+
+func (this MoveCurrentWorkspaceToMonitor) String() string {
+	text := fmt.Sprintf("dispatch movecurrentworkspacetomonitor %s", this.Monitor)
+	return text
+}
+
+func (_ MoveCurrentWorkspaceToMonitor) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.MoveCurrentWorkspaceToMonitor
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+// https://wiki.hypr.land/Configuring/Using-hyprctl/#info
+
+var _ HyprCommand = &WorkspaceRules{}
+
+type WorkspaceRules struct{}
+
+func (this WorkspaceRules) String() string {
+	return "workspacerules"
+}
+
+func (_ WorkspaceRules) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.WorkspaceRules
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+var _ HyprCommand = &MoveToWorkspaceSilent{}
+
+type MoveToWorkspaceSilent struct {
+	Workspace model.HyprWorkspaceId
+	Window    model.HyprWindowId
+}
+
+func (this MoveToWorkspaceSilent) String() string {
+	if this.Window != nil {
+		return fmt.Sprintf("dispatch movetoworkspacesilent %s,%s", this.Workspace, this.Workspace)
+	}
+
+	return fmt.Sprintf("dispatch movetoworkspacesilent %s", this.Workspace)
+}
+
+func (_ MoveToWorkspaceSilent) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.MoveToWorkspaceSilent
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+var _ HyprCommand = &MoveToWorkspace{}
+
+type MoveToWorkspace struct {
+	Workspace model.HyprWorkspaceId
+	Window    model.HyprWindowId
+}
+
+func (this MoveToWorkspace) String() string {
+	if this.Window != nil {
+		return fmt.Sprintf("dispatch movetoworkspace %s,%s", this.Workspace, this.Workspace)
+	}
+
+	return fmt.Sprintf("dispatch movetoworkspace %s", this.Workspace)
+}
+
+func (_ MoveToWorkspace) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.MoveToWorkspace
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+var _ HyprCommand = &RenameWorkspace{}
+
+type RenameWorkspace struct {
+	Workspace model.HyprWorkspaceId
+	Name      string
+}
+
+func (this RenameWorkspace) String() string {
+	text := fmt.Sprintf("dispatch renameworkspace %s %s", this.Workspace, this.Name)
+	return text
+}
+
+func (_ RenameWorkspace) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.RenameWorkspace
 }

@@ -8,6 +8,7 @@ import (
 )
 
 // /////////////////////////////////////////////////////////////////////////////
+// https://wiki.hypr.land/Configuring/Using-hyprctl/#info
 
 var _ HyprCommand = &AlterZorder{}
 
@@ -127,6 +128,20 @@ func (this Descriptions) String() string {
 
 func (_ Descriptions) hyprCommand() HyprCommandType {
 	return HyprCommandTypes.Descriptions
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+var _ HyprCommand = &Devices{}
+
+type Devices struct{}
+
+func (this Devices) String() string {
+	return "devices"
+}
+
+func (_ Devices) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.Devices
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -256,6 +271,20 @@ func (_ Global) hyprCommand() HyprCommandType {
 
 // /////////////////////////////////////////////////////////////////////////////
 
+var _ HyprCommand = &Locked{}
+
+type Locked struct{}
+
+func (this Locked) String() string {
+	return "locked"
+}
+
+func (_ Locked) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.Locked
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
 var _ HyprCommand = &Pass{}
 
 type Pass struct {
@@ -319,6 +348,47 @@ func (this RollingLog) String() string {
 
 func (_ RollingLog) hyprCommand() HyprCommandType {
 	return HyprCommandTypes.RollingLog
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+// https://wiki.hypr.land/Configuring/Using-hyprctl/#seterror
+
+var _ HyprCommand = &SetError{}
+
+type SetError struct {
+	Err     error
+	Disable bool
+}
+
+func (this SetError) String() string {
+	if this.Disable {
+		return "seterror disabled"
+	}
+
+	return fmt.Sprintf("seterror %s", this.Err)
+}
+
+func (_ SetError) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.SetError
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+var _ HyprCommand = &SendKeyState{}
+
+type SendKeyState struct {
+	Window model.HyprWindowId
+	ModKey ModKey
+	Key    string
+	State  KeyState
+}
+
+func (this SendKeyState) String() string {
+	return fmt.Sprintf("dispatch sendkeystate %s, %s, %s, %s", this.ModKey, this.Key, this.State, this.Window)
+}
+
+func (_ SendKeyState) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.SendKeyState
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -386,4 +456,22 @@ func (this SplitRatio) String() string {
 
 func (_ SplitRatio) hyprCommand() HyprCommandType {
 	return HyprCommandTypes.SplitRatio
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+// https://wiki.hypr.land/Configuring/Using-hyprctl/#switchxkblayout
+
+var _ HyprCommand = &SwitchXkbLayout{}
+
+type SwitchXkbLayout struct {
+	Device  string
+	Command string
+}
+
+func (this SwitchXkbLayout) String() string {
+	return fmt.Sprintf("switchxkblayout %s %s", this.Device, this.Command)
+}
+
+func (_ SwitchXkbLayout) hyprCommand() HyprCommandType {
+	return HyprCommandTypes.SwitchXkbLayout
 }

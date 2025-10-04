@@ -1,8 +1,12 @@
-// Package commands implements functionality to send and receive commands to Hyprland
 package commands
+
+// /////////////////////////////////////////////////////////////////////////////
+// https://wiki.hypr.land/Configuring/Using-hyprctl/
 
 import (
 	"fmt"
+	"strconv"
+	"strings"
 )
 
 type HyprCommand interface {
@@ -10,8 +14,10 @@ type HyprCommand interface {
 	hyprCommand() HyprCommandType // discriminator
 }
 
-func ParseResult(cmd HyprCommand, input string) (HyperCommandResult, error) {
-	var result HyperCommandResult
+// /////////////////////////////////////////////////////////////////////////////
+
+func ParseResult(cmd HyprCommand, input string) (HyprCommandResult, error) {
+	var result HyprCommandResult
 	var err error
 
 	switch cmd.(type) {
@@ -41,12 +47,18 @@ func ParseResult(cmd HyprCommand, input string) (HyperCommandResult, error) {
 }
 
 // /////////////////////////////////////////////////////////////////////////////
-// https://wiki.hypr.land/Configuring/Using-hyprctl/
+
+type HyprCommandResult interface {
+	String() string
+	hyprCommandResult() // discriminator
+}
+
 // /////////////////////////////////////////////////////////////////////////////
 
 type HyprCommandType string
 
 var HyprCommandTypes = hyprCommandTypes{
+	NoOp:                           "noop",
 	Error:                          "error",
 	Unhandled:                      "unhandled",
 	Version:                        "version",
@@ -146,6 +158,8 @@ var HyprCommandTypes = hyprCommandTypes{
 }
 
 type hyprCommandTypes struct {
+	commands                       []HyprCommandType
+	NoOp                           HyprCommandType
 	Error                          HyprCommandType
 	Unhandled                      HyprCommandType
 	Version                        HyprCommandType
@@ -244,4 +258,156 @@ type hyprCommandTypes struct {
 	Event                          HyprCommandType
 	SetProp                        HyprCommandType
 	ToggleSwallow                  HyprCommandType
+}
+
+func (this hyprCommandTypes) Find(name string) HyprCommandType {
+	found := this.NoOp
+
+	for _, command := range this.commands {
+		if string(command) == name {
+			found = command
+			break
+		}
+	}
+
+	return found
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+func init() {
+	HyprCommandTypes.commands = []HyprCommandType{
+		HyprCommandTypes.NoOp,
+		HyprCommandTypes.Error,
+		HyprCommandTypes.Unhandled,
+		HyprCommandTypes.Version,
+		HyprCommandTypes.Monitors,
+		HyprCommandTypes.Workspaces,
+		HyprCommandTypes.ActiveWorkspace,
+		HyprCommandTypes.WorkspaceRules,
+		HyprCommandTypes.Clients,
+		HyprCommandTypes.Devices,
+		HyprCommandTypes.Decorations,
+		HyprCommandTypes.Binds,
+		HyprCommandTypes.ActiveWindow,
+		HyprCommandTypes.Layers,
+		HyprCommandTypes.Splash,
+		HyprCommandTypes.GetOption,
+		HyprCommandTypes.CursorPos,
+		HyprCommandTypes.Animations,
+		HyprCommandTypes.Instances,
+		HyprCommandTypes.Layouts,
+		HyprCommandTypes.ConfigErrors,
+		HyprCommandTypes.RollingLog,
+		HyprCommandTypes.Locked,
+		HyprCommandTypes.Descriptions,
+		HyprCommandTypes.Submap,
+		HyprCommandTypes.Keyword,
+		HyprCommandTypes.Reload,
+		HyprCommandTypes.Kill,
+		HyprCommandTypes.SetCursor,
+		HyprCommandTypes.Output,
+		HyprCommandTypes.SwitchXkbLayout,
+		HyprCommandTypes.SetError,
+		HyprCommandTypes.GetProp,
+		HyprCommandTypes.Notify,
+		HyprCommandTypes.DismissNotify,
+		HyprCommandTypes.Exec,
+		HyprCommandTypes.Execr,
+		HyprCommandTypes.Pass,
+		HyprCommandTypes.SendShortcut,
+		HyprCommandTypes.SendKeyState,
+		HyprCommandTypes.KillActive,
+		HyprCommandTypes.ForceKillActive,
+		HyprCommandTypes.CloseWindow,
+		HyprCommandTypes.KillWindow,
+		HyprCommandTypes.Signal,
+		HyprCommandTypes.SignalWindow,
+		HyprCommandTypes.Workspace,
+		HyprCommandTypes.MoveToWorkspace,
+		HyprCommandTypes.MoveToWorkspaceSilent,
+		HyprCommandTypes.ToggleFloating,
+		HyprCommandTypes.SetFloating,
+		HyprCommandTypes.SetTiled,
+		HyprCommandTypes.Fullscreen,
+		HyprCommandTypes.FullscreenState,
+		HyprCommandTypes.Dpms,
+		HyprCommandTypes.Pin,
+		HyprCommandTypes.MoveFocus,
+		HyprCommandTypes.MoveWindow,
+		HyprCommandTypes.SwapWindow,
+		HyprCommandTypes.CenterWindow,
+		HyprCommandTypes.ResizeActive,
+		HyprCommandTypes.MoveActive,
+		HyprCommandTypes.ResizeWindowPixel,
+		HyprCommandTypes.MoveWindowPixel,
+		HyprCommandTypes.CycleNext,
+		HyprCommandTypes.SwapNext,
+		HyprCommandTypes.TagWindow,
+		HyprCommandTypes.FocusWindow,
+		HyprCommandTypes.FocusMonitor,
+		HyprCommandTypes.SplitRatio,
+		HyprCommandTypes.MoveCursorToCorner,
+		HyprCommandTypes.MoveCursor,
+		HyprCommandTypes.RenameWorkspace,
+		HyprCommandTypes.Exit,
+		HyprCommandTypes.ForceRendererReload,
+		HyprCommandTypes.MoveCurrentWorkspaceToMonitor,
+		HyprCommandTypes.FocusWorkspaceOnCurrentMonitor,
+		HyprCommandTypes.MoveWorkspaceToMonitor,
+		HyprCommandTypes.SwapActiveWorkspaces,
+		HyprCommandTypes.BringActiveToTop,
+		HyprCommandTypes.AlterZorder,
+		HyprCommandTypes.ToggleSpecialWorkspace,
+		HyprCommandTypes.FocusUrgentOrLast,
+		HyprCommandTypes.ToggleGroup,
+		HyprCommandTypes.ChangeGroupActive,
+		HyprCommandTypes.FocusCurrentOrLast,
+		HyprCommandTypes.LockGroups,
+		HyprCommandTypes.LockActiveGroup,
+		HyprCommandTypes.MoveIntoGroup,
+		HyprCommandTypes.MoveOutOfGroup,
+		HyprCommandTypes.MoveWindowOrGroup,
+		HyprCommandTypes.MoveGroupWindow,
+		HyprCommandTypes.DenyWindowFromGroup,
+		HyprCommandTypes.SetIgnoreGroupLock,
+		HyprCommandTypes.Global,
+		HyprCommandTypes.submap,
+		HyprCommandTypes.Event,
+		HyprCommandTypes.SetProp,
+		HyprCommandTypes.ToggleSwallow,
+	}
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+func getSubmatch(subs []string, index int) string {
+	var found string
+
+	if len(subs) > index {
+		found = subs[index]
+	}
+
+	return strings.TrimSpace(found)
+}
+
+func getSubmatchInt(subs []string, index int) int {
+	found, _ := strconv.Atoi(getSubmatch(subs, index))
+	return found
+}
+
+func getSubmatchBool(subs []string, index int) bool {
+	var found bool
+	text := getSubmatch(subs, index)
+
+	switch text {
+	case "1", "t", "true", "y", "yes":
+		found = true
+	case "0", "f", "false", "n", "no":
+		found = false
+	default:
+		panic(fmt.Errorf("invalid bool value: %s", text))
+	}
+
+	return found
 }

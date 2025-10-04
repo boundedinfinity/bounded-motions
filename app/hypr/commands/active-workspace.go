@@ -17,7 +17,7 @@ func (_ ActiveWorkspace) hyprCommand() HyprCommandType {
 
 // /////////////////////////////////////////////////////////////////////////////
 
-var _ HyperCommandResult = &ActiveWorkspaceResult{}
+var _ HyprCommandResult = &ActiveWorkspaceResult{}
 
 type ActiveWorkspaceResult struct {
 	Id              string
@@ -34,7 +34,7 @@ func (this ActiveWorkspaceResult) String() string {
 	return "active workspace: [" + this.Id + "]"
 }
 
-func (this *ActiveWorkspaceResult) hyperCommandResult() {}
+func (this *ActiveWorkspaceResult) hyprCommandResult() {}
 
 func parseActiveWorkspace(input string) (*ActiveWorkspaceResult, error) {
 	var result ActiveWorkspaceResult

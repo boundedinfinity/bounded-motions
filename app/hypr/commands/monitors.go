@@ -22,7 +22,7 @@ func (_ Monitors) hyprCommand() HyprCommandType {
 
 // /////////////////////////////////////////////////////////////////////////////
 
-var _ HyperCommandResult = &MonitorsResult{}
+var _ HyprCommandResult = &MonitorsResult{}
 
 type MonitorsResult []*MonitorResult
 
@@ -36,7 +36,7 @@ func (this MonitorsResult) String() string {
 	return "monitors: [" + strings.Join(result, ", ") + "]"
 }
 
-func (_ MonitorsResult) hyperCommandResult() {}
+func (_ MonitorsResult) hyprCommandResult() {}
 
 type MonitorResult struct {
 	Name             string

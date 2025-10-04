@@ -2,7 +2,6 @@ package commands
 
 import (
 	"fmt"
-	"go-motions/hypr/model"
 )
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -10,7 +9,7 @@ import (
 var _ HyprCommand = &MoveWindowOrGroup{}
 
 type MoveWindowOrGroup struct {
-	Direction model.HyprDirection
+	Direction HyprDirection
 }
 
 func (this MoveWindowOrGroup) String() string {

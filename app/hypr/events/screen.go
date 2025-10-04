@@ -15,7 +15,7 @@ type Screencast struct {
 func (_ Screencast) hyprEvent() {}
 
 func (this Screencast) String() string {
-	return fmt.Sprintf("HyperEvent[Screencast]: %s", this.IsCast)
+	return fmt.Sprintf("Hyprvent[Screencast]: %s", this.IsCast)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -29,5 +29,5 @@ type Fullscreen struct {
 func (_ Fullscreen) hyprEvent() {}
 
 func (this Fullscreen) String() string {
-	return fmt.Sprintf("HyperEvent[Fullscreen]: %s", this.IsFullScreen)
+	return fmt.Sprintf("HyprEvent[Fullscreen]: %s", this.IsFullScreen)
 }

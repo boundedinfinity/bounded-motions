@@ -7,6 +7,7 @@ import (
 	"go-motions/tui/breadcrumb"
 	"go-motions/tui/simplelist"
 
+	"github.com/charmbracelet/bubbles/key"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 )
@@ -62,10 +63,13 @@ func (this tui) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	switch msg := msg.(type) {
 	case tea.KeyMsg:
+		key.Matches(msg)
+
 		switch key := msg.String(); key {
 		case "ctrl+c", "q":
 			cmds = append(cmds, tea.Quit)
 			this.quitting = true
+
 		default:
 			if found, ok := this.current.MatchChild(key); ok {
 				this.current = found

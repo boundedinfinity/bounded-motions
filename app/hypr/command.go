@@ -8,7 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"go-motions/hypr/commands"
-
+	"go-motions/model"
 	"io"
 	"net"
 	"time"
@@ -28,7 +28,29 @@ func (this commandRaw) String() string {
 	`, this.Command, this.Text)
 }
 
-func (this *Hypr) writeCommand(cmd commands.HyprCommand) (commandRaw, error) {
+// /////////////////////////////////////////////////////////////////////////////
+
+func (this *Hypr) WriteMotion(motion model.MotionCommand) (commandRaw, error) {
+	var raw commandRaw
+	var err error
+
+	switch motion {
+	case model.MotionCommands.Window.Focus.Up:
+		raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Up})
+	case model.MotionCommands.Window.Focus.Down:
+		raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Down})
+	case model.MotionCommands.Window.Focus.Left:
+		raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Left})
+	case model.MotionCommands.Window.Focus.Right:
+		raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Right})
+	}
+
+	return raw, err
+}
+
+// /////////////////////////////////////////////////////////////////////////////
+
+func (this *Hypr) WriteCommand(cmd commands.HyprCommand) (commandRaw, error) {
 	result := commandRaw{Command: cmd}
 	fmt.Println(result.Command.String())
 

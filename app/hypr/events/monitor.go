@@ -13,7 +13,7 @@ type MonitorAdded struct {
 func (_ MonitorAdded) hyprEvent() {}
 
 func (this MonitorAdded) String() string {
-	return fmt.Sprintf("HyperEvent[MonitorAdded]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[MonitorAdded]: %s", this.Name)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -29,7 +29,7 @@ type MonitorRemoved struct {
 func (_ MonitorRemoved) hyprEvent() {}
 
 func (this MonitorRemoved) String() string {
-	return fmt.Sprintf("HyperEvent[MonitorRemoved]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[MonitorRemoved]: %s", this.Name)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -44,7 +44,7 @@ type MonitorFocused struct {
 func (_ MonitorFocused) hyprEvent() {}
 
 func (this MonitorFocused) String() string {
-	return fmt.Sprintf("HyperEvent[MonitorFocused]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[MonitorFocused]: %s", this.Name)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -59,5 +59,5 @@ type MonitorFocusedV2 struct {
 func (_ MonitorFocusedV2) hyprEvent() {}
 
 func (this MonitorFocusedV2) String() string {
-	return fmt.Sprintf("HyperEvent[MonitorFocusedV2]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[MonitorFocusedV2]: %s", this.Name)
 }

@@ -21,7 +21,7 @@ func (_ Exec) hyprCommand() HyprCommandType {
 
 // /////////////////////////////////////////////////////////////////////////////
 
-var _ HyperCommandResult = &ExecResult{}
+var _ HyprCommandResult = &ExecResult{}
 
 type ExecResult struct {
 }
@@ -30,7 +30,7 @@ func (_ ExecResult) String() string {
 	return "exec []"
 }
 
-func (_ ExecResult) hyperCommandResult() {}
+func (_ ExecResult) hyprCommandResult() {}
 
 func parseExec(input string, i int) (*ExecResult, error) {
 	var result ExecResult
@@ -58,7 +58,7 @@ func (_ Execr) hyprCommand() HyprCommandType {
 
 // /////////////////////////////////////////////////////////////////////////////
 
-var _ HyperCommandResult = &ExecrResult{}
+var _ HyprCommandResult = &ExecrResult{}
 
 type ExecrResult struct {
 }
@@ -67,7 +67,7 @@ func (_ ExecrResult) String() string {
 	return "execr []"
 }
 
-func (_ ExecrResult) hyperCommandResult() {}
+func (_ ExecrResult) hyprCommandResult() {}
 
 func parserExec(input string, i int) (*ExecrResult, error) {
 	var result ExecrResult

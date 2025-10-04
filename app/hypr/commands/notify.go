@@ -39,16 +39,16 @@ func (_ Notify) hyprCommand() HyprCommandType {
 
 // /////////////////////////////////////////////////////////////////////////////
 
-var _ HyperCommandResult = &NotifyResult{}
+var _ HyprCommandResult = &NotifyResult{}
 
 type NotifyResult struct {
 }
 
 func (this NotifyResult) String() string {
-	return "HyperCommandResult[NotifyResult]"
+	return "HyprCommandResult[NotifyResult]"
 }
 
-func (_ NotifyResult) hyperCommandResult() {}
+func (_ NotifyResult) hyprCommandResult() {}
 
 func parseNotify(input string) (*NotifyResult, error) {
 	var result NotifyResult

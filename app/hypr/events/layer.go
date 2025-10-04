@@ -13,7 +13,7 @@ type OpenLayer struct {
 func (_ OpenLayer) hyprEvent() {}
 
 func (this OpenLayer) String() string {
-	return fmt.Sprintf("HyperEvent[OpenLayer]: %s", this.Namespace)
+	return fmt.Sprintf("HyprEvent[OpenLayer]: %s", this.Namespace)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -27,7 +27,7 @@ type CloseLayer struct {
 func (_ CloseLayer) hyprEvent() {}
 
 func (this CloseLayer) String() string {
-	return fmt.Sprintf("HyperEvent[CloseLayer]: %s", this.Namespace)
+	return fmt.Sprintf("HyprEvent[CloseLayer]: %s", this.Namespace)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -42,5 +42,5 @@ type ActiveLayout struct {
 func (_ ActiveLayout) hyprEvent() {}
 
 func (this ActiveLayout) String() string {
-	return fmt.Sprintf("HyperEvent[ActiveLayout]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[ActiveLayout]: %s", this.Name)
 }

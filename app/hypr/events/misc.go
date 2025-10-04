@@ -11,7 +11,7 @@ type HyprEventUnhandled struct {
 }
 
 func (this HyprEventUnhandled) String() string {
-	return fmt.Sprintf("HyperEvent[Unhandled]: %s", this.Line)
+	return fmt.Sprintf("HyprEvent[Unhandled]: %s", this.Line)
 }
 
 func (_ HyprEventUnhandled) hyprEvent() {}
@@ -30,7 +30,7 @@ func (this HyprEventError) Error() string {
 }
 
 func (this HyprEventError) String() string {
-	return fmt.Sprintf("HyperEvent[Error]: %s", this.Err.Error())
+	return fmt.Sprintf("HyprEvent[Error]: %s", this.Err.Error())
 }
 
 func (_ HyprEventError) hyprEvent() {}
@@ -45,7 +45,7 @@ type ConfigReloaded struct {
 func (_ ConfigReloaded) hyprEvent() {}
 
 func (this ConfigReloaded) String() string {
-	return fmt.Sprintf("HyperEvent[ConfigReloaded]")
+	return fmt.Sprintf("HyprEvent[ConfigReloaded]")
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -59,5 +59,5 @@ type Submap struct {
 func (_ Submap) hyprEvent() {}
 
 func (this Submap) String() string {
-	return fmt.Sprintf("HyperEvent[Submap]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[Submap]: %s", this.Name)
 }

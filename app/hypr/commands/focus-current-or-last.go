@@ -1,6 +1,7 @@
 package commands
 
 // /////////////////////////////////////////////////////////////////////////////
+// https://wiki.hypr.land/Configuring/Dispatchers/
 
 var _ HyprCommand = &FocusCurrentOrLast{}
 

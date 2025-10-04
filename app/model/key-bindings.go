@@ -5,6 +5,108 @@ import (
 	"strings"
 )
 
+type KeyState interface {
+	Name() string
+	Description() string
+	Next() []KeyState
+	Matches(key string) bool
+	Update(key string) (MotionCommand, KeyState)
+}
+
+var _ KeyState = &NavDirectionalState{}
+
+type NavDirectionalState struct {
+	name        string
+	description string
+	key         string
+	parent      KeyState
+	children    []KeyState
+}
+
+func (this NavDirectionalState) Name() string {
+	return this.name
+}
+
+func (this NavDirectionalState) Description() string {
+	return this.description
+}
+
+func (this NavDirectionalState) Next() []KeyState {
+	return this.children
+}
+
+func (this NavDirectionalState) Matches(key string) bool {
+	for _, child := range this.children {
+		if child.Matches(key) {
+			return true
+		}
+	}
+	return false
+}
+
+func (this NavDirectionalState) Update(key string) (MotionCommand, KeyState) {
+	motionCommand := NoOpCommand
+	var keyState KeyState = &this
+
+	for _, child := range this.children {
+		if child.Matches(key) {
+			motionCommand, keyState = child.Update(key)
+		}
+	}
+
+	return motionCommand, keyState
+}
+
+//////////////////////////////////////////////////////////////////////////////////////
+
+func NewDirectionalState(name, description, key string, parent KeyState, up, down, left, right MotionCommand) KeyState {
+	return &NavDirectionalState{
+		name:        name,
+		description: description,
+		key:         key,
+		parent:      parent,
+		children: []KeyState{
+			&CommandState{name: "up", key: "i", command: up},
+			&CommandState{name: "down", key: "k", command: down},
+			&CommandState{name: "left", key: "j", command: left},
+			&CommandState{name: "right", key: "l", command: right},
+			&CommandState{name: "back", key: "q", command: NoOpCommand},
+		},
+	}
+}
+
+//////////////////////////////////////////////////////////////////////////////////////
+
+var _ KeyState = &CommandState{}
+
+type CommandState struct {
+	key         string
+	parent      KeyState
+	name        string
+	description string
+	command     MotionCommand
+}
+
+func (this CommandState) Name() string {
+	return this.name
+}
+
+func (this CommandState) Description() string {
+	return this.description
+}
+
+func (this CommandState) Next() []KeyState {
+	return []KeyState{}
+}
+
+func (this CommandState) Matches(key string) bool {
+	return this.key == key
+}
+
+func (this CommandState) Update(key string) (MotionCommand, KeyState) {
+	return this.command, this.parent
+}
+
 //////////////////////////////////////////////////////////////////////////////////////
 // Config
 //////////////////////////////////////////////////////////////////////////////////////

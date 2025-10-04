@@ -16,7 +16,7 @@ type ActiveWindow struct {
 func (_ ActiveWindow) hyprEvent() {}
 
 func (this ActiveWindow) String() string {
-	return fmt.Sprintf("HyperEvent[ActiveWindow]: %s", this.Title)
+	return fmt.Sprintf("HyprEvent[ActiveWindow]: %s", this.Title)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -30,7 +30,7 @@ type ActiveWindowV2 struct {
 func (_ ActiveWindowV2) hyprEvent() {}
 
 func (this ActiveWindowV2) String() string {
-	return fmt.Sprintf("HyperEvent[ActiveWindowV2]: %s", this.Address)
+	return fmt.Sprintf("HyprEvent[ActiveWindowV2]: %s", this.Address)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -50,7 +50,7 @@ func (this WindowActive) IsReady() bool {
 }
 
 func (this WindowActive) String() string {
-	return fmt.Sprintf("HyperEvent[WindowActive]: %s", this.Title)
+	return fmt.Sprintf("HyprEvent[WindowActive]: %s", this.Title)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -67,7 +67,7 @@ type OpenWindow struct {
 func (_ OpenWindow) hyprEvent() {}
 
 func (this OpenWindow) String() string {
-	return fmt.Sprintf("HyperEvent[OpenWindow]: %s", this.Title)
+	return fmt.Sprintf("HyprEvent[OpenWindow]: %s", this.Title)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -81,7 +81,7 @@ type CloseWindow struct {
 func (_ CloseWindow) hyprEvent() {}
 
 func (this CloseWindow) String() string {
-	return fmt.Sprintf("HyperEvent[CloseWindow]: %s", this.Address)
+	return fmt.Sprintf("HyprEvent[CloseWindow]: %s", this.Address)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -95,7 +95,7 @@ type WindowUrgent struct {
 func (_ WindowUrgent) hyprEvent() {}
 
 func (this WindowUrgent) String() string {
-	return fmt.Sprintf("HyperEvent[WindowUrgent]: %s", this.Address)
+	return fmt.Sprintf("HyprEvent[WindowUrgent]: %s", this.Address)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -111,7 +111,7 @@ type MoveWindow struct {
 func (_ MoveWindow) hyprEvent() {}
 
 func (this MoveWindow) String() string {
-	return fmt.Sprintf("HyperEvent[MoveWindow]: %s", this.Address)
+	return fmt.Sprintf("HyprEvent[MoveWindow]: %s", this.Address)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -126,7 +126,7 @@ type ChangeFloatingMode struct {
 func (_ ChangeFloatingMode) hyprEvent() {}
 
 func (this ChangeFloatingMode) String() string {
-	return fmt.Sprintf("HyperEvent[ChangeFloatingMode]: %s", this.Address)
+	return fmt.Sprintf("HyprEvent[ChangeFloatingMode]: %s", this.Address)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -141,7 +141,7 @@ type WindowTitle struct {
 func (_ WindowTitle) hyprEvent() {}
 
 func (this WindowTitle) String() string {
-	return fmt.Sprintf("HyperEvent[WindowTitle]: %s", this.Address)
+	return fmt.Sprintf("HyprEvent[WindowTitle]: %s", this.Address)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -156,7 +156,7 @@ type Pin struct {
 func (_ Pin) hyprEvent() {}
 
 func (this Pin) String() string {
-	return fmt.Sprintf("HyperEvent[Pin]: %s", this.Address)
+	return fmt.Sprintf("HyprEvent[Pin]: %s", this.Address)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -171,7 +171,7 @@ type Minimized struct {
 func (_ Minimized) hyprEvent() {}
 
 func (this Minimized) String() string {
-	return fmt.Sprintf("HyperEvent[Minimized]: %s", this.Address)
+	return fmt.Sprintf("HyprEvent[Minimized]: %s", this.Address)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -185,7 +185,7 @@ type Bell struct {
 func (_ Bell) hyprEvent() {}
 
 func (this Bell) String() string {
-	return fmt.Sprintf("HyperEvent[Bell]: %s", this.Address)
+	return fmt.Sprintf("HyprEvent[Bell]: %s", this.Address)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -200,5 +200,5 @@ type ActiveSpecial struct {
 func (_ ActiveSpecial) hyprEvent() {}
 
 func (this ActiveSpecial) String() string {
-	return fmt.Sprintf("HyperEvent[ActiveSpecial]: %s", this.WorkspaceName)
+	return fmt.Sprintf("HyprEvent[ActiveSpecial]: %s", this.WorkspaceName)
 }

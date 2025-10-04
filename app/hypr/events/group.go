@@ -14,7 +14,7 @@ type ToggleGroup struct {
 func (_ ToggleGroup) hyprEvent() {}
 
 func (this ToggleGroup) String() string {
-	return fmt.Sprintf("HyperEvent[ToggleGroup]: %s", this.WindowAddresses)
+	return fmt.Sprintf("HyprEvent[ToggleGroup]: %s", this.WindowAddresses)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -28,7 +28,7 @@ type MoveIntoGroup struct {
 func (_ MoveIntoGroup) hyprEvent() {}
 
 func (this MoveIntoGroup) String() string {
-	return fmt.Sprintf("HyperEvent[MoveIntoGroup]: %s", this.WindowAddress)
+	return fmt.Sprintf("HyprEvent[MoveIntoGroup]: %s", this.WindowAddress)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -42,7 +42,7 @@ type MoveOutOfGroup struct {
 func (_ MoveOutOfGroup) hyprEvent() {}
 
 func (this MoveOutOfGroup) String() string {
-	return fmt.Sprintf("HyperEvent[MoveOutOfGroup]: %s", this.WindowAddress)
+	return fmt.Sprintf("HyprEvent[MoveOutOfGroup]: %s", this.WindowAddress)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -56,7 +56,7 @@ type IgnoreGroupLock struct {
 func (_ IgnoreGroupLock) hyprEvent() {}
 
 func (this IgnoreGroupLock) String() string {
-	return fmt.Sprintf("HyperEvent[IgnoreGroupLock]: %s", this.Ignored)
+	return fmt.Sprintf("HyprEvent[IgnoreGroupLock]: %s", this.Ignored)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -70,5 +70,5 @@ type LockGroups struct {
 func (_ LockGroups) hyprEvent() {}
 
 func (this LockGroups) String() string {
-	return fmt.Sprintf("HyperEvent[LockGroups]: %s", this.IsLocked)
+	return fmt.Sprintf("HyprEvent[LockGroups]: %s", this.IsLocked)
 }

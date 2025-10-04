@@ -22,7 +22,7 @@ func (_ Clients) hyprCommand() HyprCommandType {
 
 // /////////////////////////////////////////////////////////////////////////////
 
-var _ HyperCommandResult = &ClientResult{}
+var _ HyprCommandResult = &ClientResult{}
 
 type ClientResult []*ActiveWindowResult
 
@@ -36,7 +36,7 @@ func (this ClientResult) String() string {
 	return fmt.Sprintf("windows [%s]", strings.Join(ids, ", "))
 }
 
-func (_ ClientResult) hyperCommandResult() {}
+func (_ ClientResult) hyprCommandResult() {}
 
 func parseClients(input string) (*ClientResult, error) {
 	var results ClientResult

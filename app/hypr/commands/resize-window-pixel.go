@@ -10,7 +10,7 @@ import (
 var _ HyprCommand = &ResizeWindowPixel{}
 
 type ResizeWindowPixel struct {
-	Params model.ResizeParam
+	Params ResizeParam
 	Window model.HyprWindowId
 }
 

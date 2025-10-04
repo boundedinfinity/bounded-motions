@@ -10,7 +10,7 @@ import (
 var _ HyprCommand = &MoveWindow{}
 
 type MoveWindow struct {
-	Direction model.HyprDirection
+	Direction HyprDirection
 	Monitor   model.MonitorId
 	Silent    bool
 }
@@ -19,9 +19,9 @@ func (this MoveWindow) String() string {
 	text := "dispatch movewindow "
 
 	switch {
-	case this.Monitor == nil && this.Direction != model.HyprDirections.None:
+	case this.Monitor == nil && this.Direction != HyprDirections.None:
 		text += this.Direction.String()
-	case this.Monitor != nil && this.Direction == model.HyprDirections.None:
+	case this.Monitor != nil && this.Direction == HyprDirections.None:
 		text += this.Monitor.String()
 	default:
 		panic(errors.New("TODO"))

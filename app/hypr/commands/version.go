@@ -22,7 +22,7 @@ func (_ Version) hyprCommand() HyprCommandType {
 
 // /////////////////////////////////////////////////////////////////////////////
 
-var _ HyperCommandResult = &VersionResult{}
+var _ HyprCommandResult = &VersionResult{}
 
 type VersionResult struct {
 	Version      string
@@ -38,7 +38,7 @@ func (this VersionResult) String() string {
 	return fmt.Sprintf("version [%s]", this.Version)
 }
 
-func (_ VersionResult) hyperCommandResult() {}
+func (_ VersionResult) hyprCommandResult() {}
 
 var (
 	versionVersion = regexp.MustCompile(`([\d\.]+) built from branch (.*) at commit (.+)\s+\(`)

@@ -13,7 +13,7 @@ type Workspace struct {
 }
 
 func (this Workspace) String() string {
-	return fmt.Sprintf("HyperEvent[Workspace]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[Workspace]: %s", this.Name)
 }
 
 func (_ Workspace) hyprEvent() {}
@@ -28,7 +28,7 @@ type WorkspaceV2 struct {
 }
 
 func (this WorkspaceV2) String() string {
-	return fmt.Sprintf("HyperEvent[WorkspaceV2]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[WorkspaceV2]: %s", this.Name)
 }
 
 func (_ WorkspaceV2) hyprEvent() {}
@@ -45,7 +45,7 @@ type MoveWorkspace struct {
 func (_ MoveWorkspace) hyprEvent() {}
 
 func (this MoveWorkspace) String() string {
-	return fmt.Sprintf("HyperEvent[MoveWorkspace]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[MoveWorkspace]: %s", this.Name)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -61,7 +61,7 @@ type MoveWorkspaceV2 struct {
 func (_ MoveWorkspaceV2) hyprEvent() {}
 
 func (this MoveWorkspaceV2) String() string {
-	return fmt.Sprintf("HyperEvent[MoveWorkspaceV2]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[MoveWorkspaceV2]: %s", this.Name)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -76,7 +76,7 @@ type RenameWorkspace struct {
 func (_ RenameWorkspace) hyprEvent() {}
 
 func (this RenameWorkspace) String() string {
-	return fmt.Sprintf("HyperEvent[RenameWorkspace]: %s -> %s", this.Id, this.NewName)
+	return fmt.Sprintf("HyprEvent[RenameWorkspace]: %s -> %s", this.Id, this.NewName)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -90,7 +90,7 @@ type CreateWorkspace struct {
 func (_ CreateWorkspace) hyprEvent() {}
 
 func (this CreateWorkspace) String() string {
-	return fmt.Sprintf("HyperEvent[CreateWorkspace]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[CreateWorkspace]: %s", this.Name)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -105,7 +105,7 @@ type CreateWorkspaceV2 struct {
 func (_ CreateWorkspaceV2) hyprEvent() {}
 
 func (this CreateWorkspaceV2) String() string {
-	return fmt.Sprintf("HyperEvent[CreateWorkspaceV2]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[CreateWorkspaceV2]: %s", this.Name)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -119,7 +119,7 @@ type DestroyWorkspace struct {
 func (_ DestroyWorkspace) hyprEvent() {}
 
 func (this DestroyWorkspace) String() string {
-	return fmt.Sprintf("HyperEvent[DestroyWorkspace]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[DestroyWorkspace]: %s", this.Name)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -134,7 +134,7 @@ type DestroyWorkspaceV2 struct {
 func (_ DestroyWorkspaceV2) hyprEvent() {}
 
 func (this DestroyWorkspaceV2) String() string {
-	return fmt.Sprintf("HyperEvent[DestroyWorkspaceV2]: %s", this.Name)
+	return fmt.Sprintf("HyprEvent[DestroyWorkspaceV2]: %s", this.Name)
 }
 
 // /////////////////////////////////////////////////////////////////////////////
@@ -150,5 +150,5 @@ type ActiveSpecialV2 struct {
 func (_ ActiveSpecialV2) hyprEvent() {}
 
 func (this ActiveSpecialV2) String() string {
-	return fmt.Sprintf("HyperEvent[ActiveSpecialV2]: %s", this.WorkspaceName)
+	return fmt.Sprintf("HyprEvent[ActiveSpecialV2]: %s", this.WorkspaceName)
 }
