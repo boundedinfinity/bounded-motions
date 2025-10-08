@@ -24,7 +24,7 @@ func New() *Hypr {
 		commandInCh:    make(chan commands.HyprCommand),
 		commandRawCh:   make(chan commandRaw),
 		CommandOutCh:   make(chan commands.HyprCommandResult),
-		motion2command: map[model.MotionCommand]commands.HyprCommandType{},
+		motion2command: map[model.Motion]commands.HyprCommandType{},
 		wg:             &sync.WaitGroup{},
 	}
 
@@ -66,7 +66,7 @@ func New() *Hypr {
 }
 
 type Hypr struct {
-	motion2command map[model.MotionCommand]commands.HyprCommandType
+	motion2command map[model.Motion]commands.HyprCommandType
 	readDeadLine   time.Duration
 	errInCh        chan error
 	ErrOutCh       chan error
@@ -132,9 +132,9 @@ func (this *Hypr) Stop() error {
 	return nil
 }
 
-// /////////////////////////////////////////////////////////////////////////////
+// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Utility functions
-// /////////////////////////////////////////////////////////////////////////////
+// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func (_ Hypr) getSocketPath(filename string) (string, error) {
 	xdgRuntimeDir := os.Getenv("XDG_RUNTIME_DIR")

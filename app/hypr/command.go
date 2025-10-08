@@ -11,6 +11,7 @@ import (
 	"go-motions/model"
 	"io"
 	"net"
+	"strings"
 	"time"
 )
 
@@ -20,35 +21,43 @@ type commandRaw struct {
 }
 
 func (this commandRaw) String() string {
-	return fmt.Sprintf(`=======================================================================================
-	%s
-	=======================================================================================
-	%s
-	=======================================================================================
-	`, this.Command, this.Text)
+	sep := strings.Repeat("=", 100)
+	return fmt.Sprintf(`%s\n%s\n%s\n%s\n%s\n`, sep, this.Command, sep, this.Text, sep)
 }
 
-// /////////////////////////////////////////////////////////////////////////////
+// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-func (this *Hypr) WriteMotion(motion model.MotionCommand) (commandRaw, error) {
-	var raw commandRaw
-	var err error
+func (this *Hypr) WriteMotion(motion model.Motion) {
+	go func() {
+		var raw commandRaw
+		var err error
 
-	switch motion {
-	case model.MotionCommands.Window.Focus.Up:
-		raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Up})
-	case model.MotionCommands.Window.Focus.Down:
-		raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Down})
-	case model.MotionCommands.Window.Focus.Left:
-		raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Left})
-	case model.MotionCommands.Window.Focus.Right:
-		raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Right})
-	}
+		switch motion {
+		case model.Motions.Noop:
+			// Nothing to do
+		case model.Motions.WindowFocusUp:
+			raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Up})
+		case model.Motions.WindowFocusDown:
+			raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Down})
+		case model.Motions.WindowFocusLeft:
+			raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Left})
+		case model.Motions.WindowFocusRight:
+			raw, err = this.WriteCommand(commands.MoveFocus{Direction: commands.HyprDirections.Right})
+		case model.Motions.WindowClose:
+			raw, err = this.WriteCommand(commands.KillActive{})
+		default:
+			return
+		}
 
-	return raw, err
+		if err != nil {
+			this.errInCh <- err
+		} else {
+			this.commandRawCh <- raw
+		}
+	}()
 }
 
-// /////////////////////////////////////////////////////////////////////////////
+// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func (this *Hypr) WriteCommand(cmd commands.HyprCommand) (commandRaw, error) {
 	result := commandRaw{Command: cmd}

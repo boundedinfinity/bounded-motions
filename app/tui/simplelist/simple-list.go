@@ -7,14 +7,14 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 )
 
-func New() *Model {
-	return NewWithConfig(ModelConfig{
+func New() *SimpleList {
+	return NewWithConfig(Config{
 		Sep: "\n",
 	})
 }
 
-func NewWithConfig(config ModelConfig) *Model {
-	m := &Model{
+func NewWithConfig(config Config) *SimpleList {
+	m := &SimpleList{
 		Items:  []ListItem{},
 		Config: config,
 	}
@@ -26,20 +26,20 @@ func NewWithConfig(config ModelConfig) *Model {
 	return m
 }
 
-type ModelConfig struct {
+type Config struct {
 	Sep string
 }
 
-type Model struct {
+type SimpleList struct {
 	Items  []ListItem
-	Config ModelConfig
+	Config Config
 }
 
-func (_ Model) Init() tea.Cmd {
+func (_ SimpleList) Init() tea.Cmd {
 	return nil
 }
 
-func (this *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+func (this *SimpleList) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case ListItemMsg:
 		this.Items = msg.Items
@@ -48,7 +48,7 @@ func (this *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return this, nil
 }
 
-func (this Model) View() string {
+func (this SimpleList) View() string {
 	var items []string
 
 	for _, item := range this.Items {

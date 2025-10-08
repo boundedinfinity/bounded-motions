@@ -11,21 +11,24 @@
             "mode": "remote",
             "remotePath": "${workspaceFolder}",
             "port": 2345,
-            "host": "127.0.0.1"
+            "host": "127.0.0.1",
+            // "preLaunchTask": "delve-tui"
         },
         {
-            "name": "current dir",
+            "name": "gen-colors",
             "type": "go",
             "request": "launch",
             "mode": "auto",
-            "program": "${fileDirname}"
+            "program": "${workspaceFolder}/tui/colors/internal/gen-colors.go",
+            "args": [".."]
         },
-        {
-            "name": "go-motions",
+         {
+            "name": "gen-motions",
             "type": "go",
             "request": "launch",
             "mode": "auto",
-            "program": "${workspaceFolder}/cmd/bounded-motions/"
+            "program": "${workspaceFolder}/model/internal/gen-motions.go",
+            "args": [".."]
         }
     ]
 }

@@ -9,7 +9,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-type Model struct {
+type BreadCrumb struct {
 	items          []fmt.Stringer
 	delimiter      string
 	itemStyle      lipgloss.Style
@@ -17,8 +17,8 @@ type Model struct {
 	frameStyle     lipgloss.Style
 }
 
-func New() *Model {
-	return &Model{
+func New() *BreadCrumb {
+	return &BreadCrumb{
 		items:          []fmt.Stringer{},
 		delimiter:      ">",
 		itemStyle:      defaultItemStyle(),
@@ -27,31 +27,31 @@ func New() *Model {
 	}
 }
 
-func (this Model) Items(items ...fmt.Stringer) Model {
+func (this BreadCrumb) Items(items ...fmt.Stringer) BreadCrumb {
 	return utils.SetAndReturn(this, &this.items, items)
 }
 
-func (this Model) Delimiter(delimiter string) Model {
+func (this BreadCrumb) Delimiter(delimiter string) BreadCrumb {
 	return utils.SetAndReturn(this, &this.delimiter, delimiter)
 }
 
-func (this Model) ItemStyle(style lipgloss.Style) Model {
+func (this BreadCrumb) ItemStyle(style lipgloss.Style) BreadCrumb {
 	return utils.SetAndReturn(this, &this.itemStyle, style)
 }
 
-func (this Model) DelimiterStyle(style lipgloss.Style) Model {
+func (this BreadCrumb) DelimiterStyle(style lipgloss.Style) BreadCrumb {
 	return utils.SetAndReturn(this, &this.delimiterStyle, style)
 }
 
-func (this Model) FrameStyle(style lipgloss.Style) Model {
+func (this BreadCrumb) FrameStyle(style lipgloss.Style) BreadCrumb {
 	return utils.SetAndReturn(this, &this.frameStyle, style)
 }
 
-func (_ Model) Init() tea.Cmd {
+func (_ BreadCrumb) Init() tea.Cmd {
 	return nil
 }
 
-func (this *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+func (this *BreadCrumb) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case BreadCrumbUpdateMessage:
 		this.items = msg.Items
@@ -60,7 +60,7 @@ func (this *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return this, nil
 }
 
-func (this Model) View() string {
+func (this BreadCrumb) View() string {
 	var items []string
 
 	for _, item := range this.items {

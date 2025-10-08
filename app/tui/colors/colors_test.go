@@ -1,7 +1,7 @@
 package utils_test
 
 import (
-	"go-motions/utils"
+	"go-motions/tui/utils"
 	"testing"
 
 	"github.com/stretchr/testify/assert"

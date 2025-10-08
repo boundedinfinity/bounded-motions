@@ -1,5 +1,5 @@
 list:
     just --list
 
-debug:
-    dlv debug . --listen=:2345 --headless
+debug-tui:
+    cd app && just debug tui
