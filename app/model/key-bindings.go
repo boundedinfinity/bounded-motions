@@ -17,6 +17,7 @@ type KeyBinding struct {
 	Children []*KeyBinding
 	Motion   Motion
 	Next     *KeyBinding
+	Func     func() error
 }
 
 func (this *KeyBinding) ToggleExpanded() {
