@@ -13,6 +13,7 @@ import (
 // https://www.w3.org/TR/css-color-3/
 // https://www.w3.org/wiki/CSS/Properties/color/keywords#System_Colors
 // https://www.canva.com/colors/color-wheel/
+// https://cs.stackexchange.com/questions/167739/color-conversions-formulas
 
 //go:generate go run internal/gen-colors.go .
 
