@@ -1,4 +1,4 @@
-package utils
+package colors
 
 import (
 	"errors"
@@ -15,8 +15,6 @@ import (
 // https://www.canva.com/colors/color-wheel/
 // https://cs.stackexchange.com/questions/167739/color-conversions-formulas
 
-//go:generate go run internal/gen-colors.go .
-
 type Color interface {
 	String() string
 	Hex() *HexColor
@@ -27,9 +25,36 @@ type Color interface {
 // https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color
 // https://developer.mozilla.org/en-US/docs/Glossary/RGB
 
+type ErrHexColor struct {
+	Value string
+	Msg   string
+	Err   error
+}
+
+func (this ErrHexColor) Error() string {
+	return fmt.Sprintf("invalid hex color %s : %s", this.Value, this.Err.Error())
+}
+
+func (this ErrHexColor) Unwrap() error {
+	return this.Err
+}
+
 func ParseHex(s string) (*HexColor, error) {
-	s = strings.ReplaceAll(s, "#", "")
+	if !strings.HasPrefix(s, "#") {
+		return nil, &ErrHexColor{Value: s, Msg: "missing # prefix"}
+	}
+
+	switch len(s[1:]) {
+	case 3:
+	case 4:
+	case 6:
+	case 8:
+	default:
+		return nil, &ErrHexColor{Value: s, Msg: "invalid length"}
+	}
+
 	s = strings.ToUpper(s)
+
 	return &HexColor{Value: s}, nil
 }
 
@@ -52,11 +77,44 @@ func (this HexColor) String() string {
 }
 
 func (this HexColor) Rgb() *RgbColor {
-	r, _ := strconv.Atoi(this.Value[0:1])
-	g, _ := strconv.Atoi(this.Value[2:3])
-	b, _ := strconv.Atoi(this.Value[4:5])
+	var r int
+	var g int
+	var b int
+	var a int
 
-	rgb := MustParseRgb(fmt.Sprintf("rgb(%d,%d,%d)", r, b, g))
+	switch len(this.Value[1:]) {
+	case 3:
+		r, _ = strconv.Atoi(this.Value[0:0])
+		g, _ = strconv.Atoi(this.Value[1:1])
+		b, _ = strconv.Atoi(this.Value[2:2])
+		a = 0
+	case 4:
+		r, _ = strconv.Atoi(this.Value[0:0])
+		g, _ = strconv.Atoi(this.Value[1:1])
+		b, _ = strconv.Atoi(this.Value[2:2])
+		a, _ = strconv.Atoi(this.Value[3:3])
+	case 6:
+		r, _ = strconv.Atoi(this.Value[0:1])
+		g, _ = strconv.Atoi(this.Value[2:3])
+		b, _ = strconv.Atoi(this.Value[4:5])
+		a = 0
+	case 8:
+		r, _ = strconv.Atoi(this.Value[0:1])
+		g, _ = strconv.Atoi(this.Value[2:3])
+		b, _ = strconv.Atoi(this.Value[4:5])
+		a, _ = strconv.Atoi(this.Value[6:7])
+	default:
+		panic("invalid hex color")
+	}
+
+	var rgb *RgbColor
+
+	if a == 0 {
+		rgb = MustParseRgb(fmt.Sprintf("rgb(%d,%d,%d)", r, b, g))
+	} else {
+		rgb = MustParseRgb(fmt.Sprintf("rgb(%d,%d,%d/%d)", r, b, g, a))
+	}
+
 	return rgb
 }
 
@@ -118,6 +176,7 @@ type RgbColor struct {
 	R int
 	B int
 	G int
+	A int
 }
 
 func (this RgbColor) String() string {
