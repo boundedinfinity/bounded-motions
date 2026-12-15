@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "bounded-motions.gui",
+  "name": "Bounded Motions",
+  "version": "0.1.0",
+  "author": "Bounded Motions",
+  "description": "Bounded Motions popup, pinned to the top of the screen below the bar. Toggle with: omarchy-shell shell toggle bounded-motions.gui ''",
+  "kinds": [
+    "overlay"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "overlay": "Gui.qml"
+  }
+}

@@ -6,6 +6,9 @@ list:
 generate:
     cd app && go generate ./...
 
+start:
+    cd app && go run ./cmd/bounded-motions gui open
+
 debug-tui:
     cd app && just debug tui
 

@@ -1,0 +1,35 @@
+sequenceDiagram
+    box motions
+        participant MOTION
+        participant STATE as state machine
+        participant ACTION@{ "type" : "collections" } as action
+        participant ADAPTOR@{ "type" : "collections" } as adaptor
+        participant UI as UI<br/>(GUI,TUI,WUI)
+    end
+
+    box external
+        participant keyboard
+
+        participant process@{ "type" : "collections" } as process<br/>(window, browser, terminal, editor, etc...)
+    end
+
+    MOTION ->> keyboard: monitor key press
+    MOTION ->> STATE: send key press
+    STATE ->> STATE: match key press to command
+    STATE ->> STATE: match command
+    
+    alt if state change
+        loop each action
+            STATE ->> ACTION: run action
+
+            alt if UI change
+                ACTION ->> UI: update
+            end
+
+            alt if external process change
+                ACTION ->> ADAPTOR: update
+                ADAPTOR ->> process: update
+            end
+        end
+    end
+    
